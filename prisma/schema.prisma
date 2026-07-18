@@ -1,0 +1,58 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      String   // OWNER, MANAGER, STAFF
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Review {
+  id           String    @id @default(uuid())
+  customerName String
+  rating       Int
+  content      String
+  sentiment    String    // POSITIVE, NEUTRAL, NEGATIVE
+  status       String    // PENDING, REPLIED
+  replyContent String?
+  repliedBy    String?
+  repliedAt    DateTime?
+  createdAt    DateTime  @default(now())
+}
+
+model Appointment {
+  id            String   @id @default(uuid())
+  customerName  String
+  customerEmail String
+  serviceType   String
+  dateTime      DateTime
+  status        String   @default("CONFIRMED") // CONFIRMED, RESCHEDULED, CANCELLED
+  assignedStaff String
+  notes         String?
+  createdAt     DateTime @default(now())
+}
+
+model Campaign {
+  id            String   @id @default(uuid())
+  title         String
+  goal          String
+  platform      String   // EMAIL, SMS, SOCIAL
+  audience      String
+  generatedCopy String?
+  status        String   @default("DRAFT") // DRAFT, ACTIVE, COMPLETED
+  metrics       String?  // JSON string representing conversion stats
+  createdAt     DateTime @default(now())
+}
